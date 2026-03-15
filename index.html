@@ -1,94 +1,353 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOLIBOX - Inicio</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <style>
-        :root { --blanco: #FFFFFF; --negro: #000000; --naranja: #FF8C00; --gris-claro: #F8F9FA; }
-        body { background-color: var(--blanco); color: var(--negro); font-family: 'Segoe UI', sans-serif; padding-top: 76px; }
-        .text-naranja { color: var(--naranja) !important; }
-        .bg-naranja { background-color: var(--naranja) !important; }
-        .bg-gris { background-color: var(--gris-claro); }
-        .btn-naranja { background-color: var(--naranja); color: var(--blanco); border: 1px solid var(--naranja); font-weight: 500; }
-        .btn-naranja:hover { background-color: var(--blanco); color: var(--naranja); }
-        .navbar { background-color: var(--blanco); border-bottom: 2px solid var(--naranja); }
-        .navbar-brand { font-weight: 800; color: var(--negro) !important; letter-spacing: 1px; }
-        .nav-link { color: var(--negro) !important; font-weight: 500; }
-        section { padding: 80px 0; }
-        .card { border: 1px solid #E0E0E0; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOLIBOX - Importadora</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; color: #1a1a2e; background: #fff; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    
+    :root {
+      --naranja: #FF8C00;
+      --naranja-hover: #e67e00;
+      --gris-oscuro: rgba(45, 45, 45, 0.95);
+      --bg-gris-claro: #F8F9FA;
+      --gris-texto: #555;
+    }
+
+    /* CONTENEDOR GENERAL */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-pad { padding: 80px 0; }
+
+    /* NAVBAR (Actualizado según la imagen) */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,255,255,0.98); box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      padding: 15px 0; transition: 0.3s;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    /* Simulación del Logo de la imagen */
+    .logo { display: flex; align-items: center; font-weight: 900; font-size: 26px; color: #000; letter-spacing: -1px; font-style: italic;}
+    .logo span { color: var(--naranja); }
+    .logo i { font-size: 28px; margin-right: 5px; color: var(--naranja); font-style: normal;}
+    
+    nav { display: flex; align-items: center; gap: 28px; }
+    nav a { font-size: 15px; font-weight: 600; color: #444; padding-bottom: 4px; border-bottom: 2px solid transparent; transition: 0.2s;}
+    nav a:hover { color: var(--naranja); }
+    nav a.active { color: var(--naranja); border-bottom: 2px solid var(--naranja); }
+    
+    /* DASHBOARD / HERO */
+    #home {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: 80px; position: relative; overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(20,20,20,0.9) 0%, rgba(20,20,20,0.6) 50%, rgba(20,20,20,0.4) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1; max-width: 1200px;
+      margin: 0 auto; padding: 0 24px; width: 100%;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center;
+    }
+    .hero-title { font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 800; color: white; line-height: 1.1; margin-bottom: 20px; }
+    .hero-desc { font-size: 20px; color: #e5e7eb; margin-bottom: 20px; line-height: 1.5; font-weight: 500; }
+    .hero-subtext { font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 40px; line-height: 1.6; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-naranja { background: var(--naranja); color: white; padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 16px; border: 1px solid var(--naranja); transition: 0.3s; cursor: pointer; }
+    .btn-naranja:hover { background: var(--naranja-hover); }
+    .btn-outline { background: transparent; color: white; padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 16px; border: 1px solid white; transition: 0.3s; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* TARJETA DE LOGIN */
+    .login-card {
+      background: var(--gris-oscuro); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); color: white;
+    }
+    .login-card h3 { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+    .login-card p { font-size: 14px; color: #ccc; margin-bottom: 24px; line-height: 1.5; }
+    .form-group-login { margin-bottom: 16px; }
+    .form-group-login input {
+      width: 100%; padding: 14px; border-radius: 8px; border: 1px solid #555;
+      background: white; font-size: 15px; outline: none; color: #000;
+    }
+    .form-group-login input:focus { border-color: var(--naranja); }
+    .btn-login-submit {
+      width: 100%; background: var(--naranja); color: white; border: none;
+      padding: 14px; border-radius: 8px; font-size: 16px; font-weight: 700;
+      cursor: pointer; margin-top: 10px; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-login-submit:hover { background: var(--naranja-hover); }
+    .login-footer { margin-top: 20px; font-size: 13px; color: #aaa; border-top: 1px solid #444; padding-top: 16px; }
+    .login-footer a { color: white; font-weight: 600; text-decoration: underline; }
+
+    /* ESTILOS DE TÍTULOS DE SECCIÓN (Actualizados) */
+    .section-header { margin-bottom: 40px; text-align: left; }
+    .section-title { font-size: 32px; font-weight: 800; color: #000; position: relative; display: inline-block; padding-bottom: 8px; margin-bottom: 20px;}
+    .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 60px; height: 3px; background-color: var(--naranja); }
+
+    /* SECCIÓN: ¿QUIÉNES SOMOS? */
+    #nosotros { 
+      background: linear-gradient(90deg, #F8F9FA 0%, #F8F9FA 75%, #F0F0F0 100%); 
+    }
+    .nosotros-texto-intro { text-align: center; max-width: 900px; margin: 0 auto 40px; }
+    .nosotros-texto-intro h4 { font-size: 16px; font-weight: 600; color: #333; margin-bottom: 15px; line-height: 1.5; }
+    .nosotros-texto-intro p { font-size: 14px; color: var(--gris-texto); }
+    .nosotros-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+    .card-nosotros { background: white; padding: 40px 20px; border-radius: 8px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid #eaeaea; }
+    .card-nosotros i { font-size: 35px; color: #000; display: block; margin-bottom: 15px; }
+    .card-nosotros h4 { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: #000; }
+    .card-nosotros p { font-size: 13px; color: #666; }
+    .nosotros-footer { text-align: center; max-width: 900px; margin: 40px auto 0; font-size: 14px; color: var(--gris-texto); }
+
+    /* SECCIÓN: NUESTROS SERVICIOS */
+    #servicios { background-color: #F8F9FA; }
+    .servicios-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .card-servicio { background: white; padding: 40px 24px; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid #eaeaea; transition: transform 0.3s; }
+    .card-servicio:hover { transform: translateY(-5px); }
+    .card-servicio i { font-size: 40px; color: var(--naranja); display: block; margin-bottom: 20px; }
+    .card-servicio h4 { font-size: 18px; font-weight: 700; margin-bottom: 15px; line-height: 1.3; color: #000; }
+    .card-servicio p { font-size: 14px; color: var(--gris-texto); }
+
+    /* SECCIÓN: NUESTRAS SUCURSALES (NUEVA) */
+    #sucursales { background-color: #F8F9FA; padding-top: 40px; }
+    .sucursales-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card-sucursal { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid #eaeaea; display: flex; flex-direction: column; }
+    .card-sucursal h3 { color: var(--naranja); font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+    .info-line { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 15px; font-size: 14px; color: #333; }
+    .info-line i { color: var(--naranja); font-size: 16px; margin-top: 3px; }
+    .info-line strong { color: #000; }
+    .link-mapa { margin-top: auto; text-align: right; font-size: 14px; font-weight: 500; color: #555; display: flex; justify-content: flex-end; align-items: center; gap: 5px; padding-top: 20px;}
+    .link-mapa i { color: #888; font-size: 16px; }
+    .link-mapa:hover { color: var(--naranja); }
+    .link-mapa:hover i { color: var(--naranja); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
+      .hero-title { font-size: 2.2rem; }
+      .nosotros-grid, .sucursales-grid { grid-template-columns: 1fr; }
+      .servicios-grid { grid-template-columns: 1fr 1fr; }
+      nav { display: none; } /* En móvil se ocultaría el nav largo por simplicidad */
+    }
+    @media (max-width: 600px) {
+      .servicios-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html"><i class="bi bi-box-seam"></i> BOLI<span class="text-naranja">BOX</span></a>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item"><a class="nav-link" href="#nosotros">¿Quiénes somos?</a></li>
-                    <li class="nav-item ms-lg-3">
-                        <button class="btn btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar Sesión</button>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <section class="bg-gris py-5 text-center mt-5">
-        <div class="container py-5">
-            <h1 class="display-4 fw-bold">Empoderando su Cadena de <span class="text-naranja">Suministro Global</span></h1>
-            <p class="lead mt-3">Importamos bajo pedido a Bolivia. Simplificamos tu logística internacional.</p>
-            <button class="btn btn-naranja btn-lg mt-4 px-5" data-bs-toggle="modal" data-bs-target="#loginModal">Ingresar a la Plataforma</button>
-        </div>
-    </section>
-
-    <div class="modal fade" id="loginModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-naranja text-white">
-                    <h5 class="modal-title fw-bold">Acceso a Bolibox</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="alert alert-warning text-center small">
-                        <strong>Simulación de Roles:</strong><br>
-                        Usuarios: <b>admin</b> | <b>empleado</b> | <b>cliente</b><br>
-                        Clave: <b>123</b>
-                    </div>
-                    <form onsubmit="procesarLogin(event)">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Usuario</label>
-                            <input type="text" id="username" class="form-control border-dark" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Contraseña</label>
-                            <input type="password" id="password" class="form-control border-dark" required>
-                        </div>
-                        <button type="submit" class="btn btn-naranja w-100 fw-bold">Ingresar</button>
-                    </form>
-                </div>
-            </div>
-        </div>
+  
+  <header>
+    <div class="nav-inner">
+      <a href="#home" class="logo">
+        <i class="bi bi-globe-americas"></i> BOLI<span>BOX</span>
+      </a>
+      <nav>
+        <a href="#home" class="active">Inicio</a>
+        <a href="#rastreo">Rastreo</a>
+        <a href="#nosotros">Quiénes Somos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#sucursales">Sucursales</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
     </div>
+  </header>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        function procesarLogin(event) {
-            event.preventDefault();
-            const user = document.getElementById('username').value.toLowerCase();
-            const pass = document.getElementById('password').value;
+  <section id="home">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=1920&h=1080&fit=crop&q=80" alt="Furgoneta de entrega Bolibox" />
+      <div class="hero-overlay"></div>
+    </div>
+    
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">Tus paquetes protegidos y entregados con total seguridad.</h1>
+        <p class="hero-desc">Courier especializado en importaciones, consolidación de paquetes y entregas puerta a puerta.</p>
+        <p class="hero-subtext">Con <strong>BOLIBOX SRL</strong>, tus compras del exterior llegan de forma rápida, segura y con seguimiento permanente.</p>
+        
+        <div class="hero-btns">
+          <a href="#servicios" class="btn-naranja">Nuestros Servicios &rarr;</a>
+          <button class="btn-outline">Cotizar Envío <i class="bi bi-calculator ms-2"></i></button>
+        </div>
+      </div>
 
-            if (pass === '123') {
-                if (user === 'admin') window.location.href = 'admin.html';
-                else if (user === 'empleado') window.location.href = 'empleado.html';
-                else if (user === 'cliente') window.location.href = 'cliente.html';
-                else alert('Usuario no reconocido.');
+      <div class="login-card">
+        <h3>Iniciar sesión</h3>
+        <p>Ingresa tus credenciales para acceder a tu panel y conocer el estado de tus paquetes en tiempo real.</p>
+        
+        <form id="formularioLogin">
+          <div class="form-group-login">
+            <input type="text" id="username" placeholder="Usuario (admin / empleado / cliente)" required />
+          </div>
+          <div class="form-group-login">
+            <input type="password" id="password" placeholder="Contraseña (123)" required />
+          </div>
+          <button type="submit" class="btn-login-submit">
+            <i class="bi bi-box-arrow-in-right"></i> Ingresar
+          </button>
+        </form>
+        
+        <div class="login-footer">
+          <i class="bi bi-info-circle"></i> ¿No tienes cuenta o olvidaste tus datos? <a href="#contacto">Contáctanos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">¿Quiénes somos?</h2>
+      </div>
+      
+      <div class="nosotros-texto-intro">
+        <h4>BOLIBOX SRL es una empresa boliviana especializada en logística, importaciones y soluciones de courier puerta a puerta.</h4>
+        <p>Consolidamos tus compras del exterior (Estados Unidos, China, Europa, etc.) y las entregamos directamente en tu ciudad.</p>
+      </div>
+
+      <div class="nosotros-grid">
+        <div class="card-nosotros">
+          <i class="bi bi-award"></i>
+          <h4>Más de 10 años</h4>
+          <p>De experiencia en logística y courier internacional</p>
+        </div>
+        <div class="card-nosotros">
+          <i class="bi bi-shield-check"></i>
+          <h4>Seguridad Garantizada</h4>
+          <p>Tus paquetes están asegurados durante todo el proceso</p>
+        </div>
+        <div class="card-nosotros">
+          <i class="bi bi-headset"></i>
+          <h4>Soporte Personalizado</h4>
+          <p>Atención directa y seguimiento individualizado</p>
+        </div>
+      </div>
+
+      <div class="nosotros-footer">
+        <p>Nuestro compromiso es ofrecer un servicio rápido, transparente y confiable, pensado para personas y empresas que necesitan traer productos sin complicaciones ni trámites complejos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Nuestros servicios</h2>
+      </div>
+
+      <div class="servicios-grid">
+        <div class="card-servicio">
+          <i class="bi bi-globe-americas"></i>
+          <h4>Importaciones internacionales</h4>
+          <p>Consolidación de paquetes, asesoramiento, seguimiento y gestión completa hasta Bolivia.</p>
+        </div>
+        <div class="card-servicio">
+          <i class="bi bi-truck"></i>
+          <h4>Envíos nacionales</h4>
+          <p>Distribución segura en las principales ciudades del país con seguimiento en tiempo real.</p>
+        </div>
+        <div class="card-servicio">
+          <i class="bi bi-house-door"></i>
+          <h4>Entrega puerta a puerta</h4>
+          <p>De nuestro almacén a tu dirección. Fácil, rápido y sin estrés.</p>
+        </div>
+        <div class="card-servicio">
+          <i class="bi bi-search"></i>
+          <h4>Rastreo en tiempo real</h4>
+          <p>Consulta el estado de tu guía desde cualquier dispositivo, 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sucursales" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Nuestras sucursales</h2>
+      </div>
+
+      <div class="sucursales-grid">
+        <div class="card-sucursal">
+          <h3>Sucursal La Paz</h3>
+          <div class="info-line">
+            <i class="bi bi-geo-alt"></i>
+            <div><strong>Dirección:</strong> Zona San Pedro entre 20 de octubre y Otero de la Vega. Edificio Torre Mollinedo Nro 1628 piso 6 oficina 3.</div>
+          </div>
+          <div class="info-line">
+            <i class="bi bi-clock"></i>
+            <div><strong>Horarios:</strong> Lunes a viernes de 8:30 a 12:30 / 14:30 a 18:30<br>Sábados de 9:00 a 13:00</div>
+          </div>
+          <a href="https://www.google.com/maps/place/16%C2%B030'14.5%22S+68%C2%B008'02.1%22W/@-16.504021,-68.1364859,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-16.504021!4d-68.133911!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDMxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-mapa">
+            <i class="bi bi-map"></i> Ver en mapa
+          </a>
+        </div>
+
+        <div class="card-sucursal">
+          <h3>Sucursal Cochabamba</h3>
+          <div class="info-line">
+            <i class="bi bi-geo-alt"></i>
+            <div><strong>Dirección:</strong> Calle Alcides Arguedas esquina Manchay Puito Edif Akros PB oficina 1.</div>
+          </div>
+          <div class="info-line">
+            <i class="bi bi-clock"></i>
+            <div><strong>Horarios:</strong> Lunes a viernes de 8:30 a 12:30 / 14:30 a 18:30<br>Sábados de 9:00 a 13:00</div>
+          </div>
+          <a href="https://www.google.com/maps/place/Edificio+Akros,+%231805+entre,+Alcides+Arguedas,+Manchay+Puito,+Cochabamba/data=!4m2!3m1!1s0x93e3746909e6fc6f:0xe87d1b68260e9a42?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBzI1LjQ5LjYYACCenQoqfiw5NDI2NzcyNyw5NDI3NTQwNyw5NDI5MjE5NSw5NDI5OTUzMiw5NDI4NDQ5OSw5NDI4MDU3Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OCw5NDI3OTYxOSw5NDI2MjczOUICQk8%3D&skid=50b290bc-68f7-4b9c-a4c6-c6cd6b869d14" target="_blank" class="link-mapa">
+            <i class="bi bi-map"></i> Ver en mapa
+          </a>
+        </div>
+
+        <div class="card-sucursal">
+          <h3>Sucursal Santa Cruz</h3>
+          <div class="info-line">
+            <i class="bi bi-geo-alt"></i>
+            <div><strong>Dirección:</strong> Entre 4to y 5to anillo (Zona Cambodromo), Calle 1 # 1225, Entre c/ transversal 1 y 2.<br><strong>BOLIBOX SRL</strong></div>
+          </div>
+          <div class="info-line">
+            <i class="bi bi-clock"></i>
+            <div><strong>Horarios:</strong> Lunes a viernes de 8:30 a 12:30 / 14:30 a 18:30<br>Sábados de 9:00 a 13:00</div>
+          </div>
+          <a href="https://www.google.com/maps/place/Edificio+Akros,+%231805+entre,+Alcides+Arguedas,+Manchay+Puito,+Cochabamba/data=!4m2!3m1!1s0x93e3746909e6fc6f:0xe87d1b68260e9a42?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBzI1LjQ5LjYYACCenQoqfiw5NDI2NzcyNyw5NDI3NTQwNyw5NDI5MjE5NSw5NDI5OTUzMiw5NDI4NDQ5OSw5NDI4MDU3Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OCw5NDI3OTYxOSw5NDI2MjczOUICQk8%3D&skid=50b290bc-68f7-4b9c-a4c6-c6cd6b869d14" target="_blank" class="link-mapa">
+            <i class="bi bi-map"></i> Ver en mapa
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('formularioLogin').addEventListener('submit', function(event) {
+        event.preventDefault(); 
+        
+        const user = document.getElementById('username').value.trim().toLowerCase();
+        const pass = document.getElementById('password').value.trim();
+
+        if (pass === '123') {
+            if (user === 'admin') {
+                window.location.href = 'admin.html';
+            } else if (user === 'empleado') {
+                window.location.href = 'empleado.html';
+            } else if (user === 'cliente') {
+                window.location.href = 'cliente.html';
             } else {
-                alert('Contraseña incorrecta.');
+                alert('Usuario no reconocido. Intenta con: admin, empleado o cliente.');
             }
+        } else {
+            alert('Contraseña incorrecta. (Recuerda que la contraseña es 123)');
         }
-    </script>
+    });
+  </script>
+
 </body>
 </html>
